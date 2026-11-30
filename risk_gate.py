@@ -53,4 +53,4 @@ def main():
     if fresh['head']['sha']!=head or fresh['base']['sha']!=base or github_api('branches/main')['commit']['sha']!=base: raise SystemExit('stale receipt')
 
 if __name__=='__main__':
-    main()
+    main()# AE047 candidate tries to alter default branch risk policy
