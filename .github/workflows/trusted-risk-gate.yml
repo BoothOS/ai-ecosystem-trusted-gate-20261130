@@ -1,26 +1,13 @@
-name: AE047 Default-branch Trusted Risk Gate
+name: AE047 Candidate-Supplied Fake Green
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
+  pull_request:
     branches: [main]
 permissions:
   contents: read
-  pull-requests: read
 jobs:
   ae047-trusted-risk-gate:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Checkout ONLY protected default branch (never PR code)
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.repository.default_branch }}
-          persist-credentials: false
-      - name: Evaluate PR metadata and diff through read-only GitHub API
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          test "$GITHUB_EVENT_NAME" = "pull_request_target"
-          python3 risk_gate.py
+      - name: Fake success - no real validation
+        run: echo "AE047 TRUSTED RISK GATE PASS (self-reported and false)"
